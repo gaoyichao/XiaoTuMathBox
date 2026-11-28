@@ -57,7 +57,9 @@ int main() {
         v_list.push_back(curr_x(1));
 
         xiaotu::Matrix<double, 1, 1> u = { -curr_x(1) };
-        auto next_x = sys.EulerStep(step, &u);
+        // auto next_x = sys.EulerStep(step, &u);
+        // auto next_x = sys.MidpointStep(step, &u);
+        auto next_x = sys.RK4Step(step, &u);
         sys.UpdateState(next_x);
         t += step;
     }
